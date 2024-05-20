@@ -1,0 +1,141 @@
+{% include 'representative_header.html' %}
+<script>
+	function validateInput(event) {
+	  var inputValue = event.target.value;
+	  var regex = /^[a-zA-Z]+$/;
+	  if (!regex.test(inputValue)) {
+		event.target.value = inputValue.slice(0, -1);
+	  }
+	}
+  </script>
+<script>
+	function validatenumber(event) {
+  var inputValue = event.target.value;
+  var regex = /^\d{0,10}$/;
+  if (!regex.test(inputValue)) {
+  event.target.value = inputValue.slice(0, -1);
+  }
+  }
+  </script>
+
+<center>
+	
+
+	
+	<!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-xl-6 col-lg-8">
+          <h1>Add Old Age<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        </div>
+      </div>
+
+      <!-- <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250"> -->
+        <!-- <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-store-line"></i>
+            <h3><a href="">Lorem Ipsum</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-bar-chart-box-line"></i>
+            <h3><a href="">Dolor Sitema</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-calendar-todo-line"></i>
+            <h3><a href="">Sedare Perspiciatis</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-paint-brush-line"></i>
+            <h3><a href="">Magni Dolores</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-database-2-line"></i>
+            <h3><a href="">Nemos Enimade</a></h3>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section><!-- End Hero -->
+
+	<form method="post">
+	<table class="table" >
+		<tr>
+			<td>First Name</td>
+			<td><input type="text" name="old_age_fname" class="form-control" required autocomplete="off" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+		</tr>
+		<tr>
+			<td>Last Name</td>
+			<td><input type="text" name="old_age_lname" class="form-control" required autocomplete="off" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+		</tr>
+		
+		<tr>
+			<td>City</td>
+			<td><input type="text" name="old_age_city"class="form-control"required autocomplete="off" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>	
+		</tr>
+		<tr>
+			<td>Phone</td>
+			<td><input type="text" name="old_age_phone"class="form-control"required autocomplete="off" oninput="validatenumber(event) "></td>	
+		</tr>
+		
+		<tr>
+		<td>Gender</td>
+		<td class="form-control">
+		<input type="radio" name="old_age_gender" value="Male" required>Male
+		<input type="radio" name="old_age_gender" value="Female" required>Female
+		<input type="radio" name="old_age_gender" value="Others" required>Others
+		</td>
+		</tr>
+	
+		<tr>
+			<td align="center" colspan="2"><input type="submit" name="submit"  value="Add" class="btn btn-success"></td>
+		 </tr>
+	</table>
+		</td>
+		
+			</tr>
+		</table>
+			</form>
+
+
+<table class="table" style="width: 500px;margin-left: 100px;padding-top: 100PX;">
+					<h1 style=" ">Old Ages</h1>
+
+		<tr>
+			<th>FirstName</th>
+			<th>Lastname</th>
+			<th>City</th>
+			<th>Phone Number</th>
+			<th>Gender</th>
+		</tr>
+		{% for row in data['old_ages'] %}
+		<tr>
+			<td>{{ row['old_age_fname'] }}</td>
+			<td>{{ row['old_age_lname'] }}</td>
+			<td>{{ row['old_age_city'] }}</td>
+			<td>{{ row['old_age_phone'] }}</td>
+			<td>{{ row['old_age_gender'] }}</td>
+			<td><a href="rep_update_old_age?old_age_id={{ row['old_age_id'] }}" class="btn btn-success">Update</a></td>
+			{%if row['Status']=="active"%}
+			<td><a href="rep_change_status_of_old_age?action=inactive&old_age_id={{ row['old_age_id'] }}" class="btn btn-success">Inactive</a></td>
+			{%else%}
+			<td><a href="rep_change_status_of_old_age?action=active&old_age_id={{ row['old_age_id'] }}" class="btn btn-info">Active</a></td>
+			{% endif %}
+		</tr>
+		{% endfor %}
+	</table>
+
+</center>
+
+{% include 'footer.html' %}

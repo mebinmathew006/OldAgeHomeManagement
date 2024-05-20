@@ -1,0 +1,132 @@
+{% include 'admin_header.html' %}
+
+<center>
+	<!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-xl-6 col-lg-8">
+         <h1>View Registered Users<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        </div>
+      </div>
+
+      <!-- <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-store-line"></i>
+            <h3><a href="">Lorem Ipsum</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-bar-chart-box-line"></i>
+            <h3><a href="">Dolor Sitema</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-calendar-todo-line"></i>
+            <h3><a href="">Sedare Perspiciatis</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-paint-brush-line"></i>
+            <h3><a href="">Magni Dolores</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-database-2-line"></i>
+            <h3><a href="">Nemos Enimade</a></h3>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section><!-- End Hero -->
+
+
+<div class="container-fluid my-3 center" style="text-align: left;">
+<div class="row my-3" style="margin-left:120px">
+     {% for row in data['donor'] %}
+  <div class="card col-md-3 mx-3 p-3" style="margin-top:10px;">
+            <h1 class="product-title">Name   :{{ row['donor_fname'] }} {{ row['donor_lname'] }}</h1>
+
+        <div class="product-price">City   :{{ row['donor_city'] }}</div>
+        <div class="product-price">District   :{{ row['donor_dist'] }}</div>
+        <div class="product-price">Pin  :{{ row['donor_pin'] }}</div>
+        <div class="product-price">Street  :{{ row['donor_street'] }}</div>
+        <div class="product-price">Phone  :{{ row['donor_phone'] }}</div>
+        <div class="product-price">Gender  :{{ row['donor_gender'] }}</div>
+        <div class="product-price">Date of Birth  :{{ row['Dob'] }}</div>
+        <div class="product-price"><a href="admin_view_donations?donor_id={{ row['donor_id'] }}" class="btn btn-success">View Donations</a></div>
+
+        
+    </div>
+    
+  </div>
+  {% endfor %}
+</div>
+</div>
+
+
+
+
+
+<!-- {% for row in data['donor'] %}
+<center>
+  <div class="product">
+      <img src="https://via.placeholder.com/200x200" alt="Product Image"> 
+      <div class="product-details">
+       
+         <div class="product-description">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla efficitur euismod nisl ac tincidunt. Curabitur et ligula ipsum.</p>
+        </div>
+        <div class="product-rating">
+          <span>4.5</span> 
+          <i class="fa fa-star"></i>
+        </div>
+      </div>
+    </div>
+    </center>
+    {% endfor %}-->
+
+	<!-- <table class="table" >
+					<h1 style=" ">Registered Users</h1>
+
+		<tr>
+			<th>Name</th>
+			<th>City</th>
+			<th>District</th>
+			<th>Pin</th>
+			<th>Street</th>
+			<th>Phone</th>
+			<th>Gender</th>
+			<th>Date of Birth</th>
+		</tr>
+		{% for row in data['donor'] %}
+		<tr>
+			<td>{{ row['donor_fname'] }} {{ row['donor_lname'] }}</td>
+			<td>{{ row['donor_city'] }}</td>
+			<td>{{ row['donor_dist'] }}</td>
+			<td>{{ row['donor_pin'] }}</td>
+			<td>{{ row['donor_street'] }}</td>
+			<td>{{ row['donor_phone'] }}</td>
+			<td>{{ row['donor_gender'] }}</td>
+			<td>{{ row['Dob'] }}</td>
+			<td><a href="admin_view_donations?donor_id={{ row['donor_id'] }}" class="btn btn-success">View Donations</a></td>
+			
+		</tr>
+		{% endfor %}
+	</table> -->
+</center>
+</div>
+			</div>
+			
+		</div>
+		</div>
+</div>
+{% include 'footer.html' %}

@@ -1,0 +1,74 @@
+{% include 'public_header.html' %}
+<script>
+	function validateInput(event) {
+	  var inputValue = event.target.value;
+	  var regex = /^[a-zA-Z]+$/;
+	  if (!regex.test(inputValue)) {
+		event.target.value = inputValue.slice(0, -1);
+	  }
+	}
+  </script>
+<script>
+	function validatenumber(event) {
+  var inputValue = event.target.value;
+  var regex = /^\d{0,10}$/;
+  if (!regex.test(inputValue)) {
+  event.target.value = inputValue.slice(0, -1);
+  }
+  }
+  </script>
+<center>
+	
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-xl-6 col-lg-8">
+          <h1>Welcome to Old Age Home<span>.</span></h1>
+        </div>
+      </div>
+
+
+    </div>
+  </section><!-- End Hero -->
+<center>
+	
+	<form method="post" enctype="multipart/form-data">
+		<h1 style="color: black;">Representative Registration</h1>
+		<table class="table" style="width: 500px;margin-left: 300px;">
+			<tr>
+				<th>Community Name</th>
+				<td><input type="text" name="Community_name" class="form-control" required=""  style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>City</th>
+				<td><input type="text" name="Community_city" class="form-control" required=""  style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>Image</th>
+				<td><input type="file" name="image" class="form-control" required=""></td>
+			</tr>
+			<tr>
+				<th>Phone</th>
+				<td><input type="text" name="Community_phone" class="form-control" required="" autocomplete="off" oninput="validatenumber(event) "></td>
+			</tr>
+			<tr>
+				<th>Email</th>
+				<td><input type="email" name="email" class="form-control" required="" autocomplete="off"></td>
+			</tr>
+			
+			<tr>
+				<th>Password</th>
+				<td><input type="password" name="password" class="form-control" required=""></td>
+			</tr>
+			
+			<tr>
+				<td><input type="submit" name="submit" value="Register" class="btn btn-danger"></td>
+			</tr>
+		</table>
+
+	</form>
+</center>
+
+{% include 'footer.html' %}

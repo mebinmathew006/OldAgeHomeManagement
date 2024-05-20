@@ -1,0 +1,111 @@
+{% include 'admin_header.html' %}
+<script>
+	function validateInput(event) {
+	  var inputValue = event.target.value;
+	  var regex = /^[a-zA-Z]+$/;
+	  if (!regex.test(inputValue)) {
+		event.target.value = inputValue.slice(0, -1);
+	  }
+	}
+  </script>
+ <center> 
+			
+      <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-xl-6 col-lg-8">
+          <h1>Add Category<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        </div>
+      </div>
+
+      <!-- <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250"> -->
+        <!-- <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-store-line"></i>
+            <h3><a href="">Lorem Ipsum</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-bar-chart-box-line"></i>
+            <h3><a href="">Dolor Sitema</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-calendar-todo-line"></i>
+            <h3><a href="">Sedare Perspiciatis</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-paint-brush-line"></i>
+            <h3><a href="">Magni Dolores</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-database-2-line"></i>
+            <h3><a href="">Nemos Enimade</a></h3>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section><!-- End Hero -->
+
+
+	<form method="post">
+		
+			
+	<table class="table">
+		<tr>
+			<th>Name</th>
+			
+			<td><input type="text" name="cat_name" class="form-control" required oninput="validateInput(event)" autocomplete="off" style="text-transform:capitalize;"></td>
+		</tr>
+		
+		<tr>
+			<td>Description</td>
+			<td><textarea name="category_description" class="form-control"required autocomplete="off" style="text-transform:capitalize;"> </textarea></td>
+		</tr>
+		
+		<tr>
+			<td align="center"><input type="submit" name="sub_cat" value="ADD" class="btn btn-success"></td>
+		 </tr>
+	</table>
+			</form>
+				
+
+	
+			
+	<table class="table" style="width: 800px;margin-left: 100px;padding-top: 100PX;">
+					<h1 style=" ">Category</h1>
+
+		<tr>
+			<th>SL.No</th>
+			<th>Name</th>
+			<th>Description</th>
+			
+		</tr>
+		{% for row in data['category'] %}
+		<tr>
+			<td>{{ loop.index }}</td>
+			<td>{{ row['cat_name'] }}</td>
+			<td>{{ row['category_description'] }}</td>
+			
+			<!-- <td><a href="?action=update&cid={{ row['center_id'] }}" class="btn btn-success">Update</a></td> -->
+			{%if row['status']=="active"%}
+			<td><a href="admin_change_status_of_category?action=inactive&cat_id={{ row['cat_id'] }}" class="btn btn-success">Inactive</a></td>
+			{%else%}
+			<td><a href="admin_change_status_of_category?action=active&cat_id={{ row['cat_id'] }}" class="btn btn-info">Active</a></td>
+			{% endif %}
+		</tr>
+		{% endfor %}
+	</table>
+	
+
+{% include 'footer.html' %}

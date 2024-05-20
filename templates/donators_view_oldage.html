@@ -1,0 +1,99 @@
+{% include 'donator_header.html' %}
+
+<center>
+	<!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-xl-6 col-lg-8">
+         <h1>View Oldage<span>.</span></h1>
+          <h2>Scroll Down</h2>
+        </div>
+      </div>
+
+      <!-- <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-store-line"></i>
+            <h3><a href="">Lorem Ipsum</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-bar-chart-box-line"></i>
+            <h3><a href="">Dolor Sitema</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-calendar-todo-line"></i>
+            <h3><a href="">Sedare Perspiciatis</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-paint-brush-line"></i>
+            <h3><a href="">Magni Dolores</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-database-2-line"></i>
+            <h3><a href="">Nemos Enimade</a></h3>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section><!-- End Hero -->
+
+
+ {% for row in data['old_ages'] %}
+<center>
+  <div class="product">
+      <!-- <img src="https://via.placeholder.com/200x200" alt="Product Image"> -->
+      <div class="product-details">
+        <h1 class="product-title">Name   :{{ row['old_age_fname'] }} {{ row['old_age_lname'] }}</h1>
+        <div class="product-price">City   :{{ row['old_age_city'] }}</div>
+        <div class="product-price">Phone Number   :{{ row['old_age_phone'] }}</div>
+        <div class="product-price">Gender  :{{ row['old_age_gender'] }}</div>
+        <div class="product-price">Community Name  :{{ row['Community_name'] }}</div>
+        <!-- <div class="product-description">
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla efficitur euismod nisl ac tincidunt. Curabitur et ligula ipsum.</p>
+        </div>
+        <div class="product-rating">
+          <span>4.5</span> -->
+          <i class="fa fa-star"></i>
+        </div>
+      </div>
+    </div>
+    </center>
+    {% endfor %}
+    
+
+
+	<!-- <h1 style="margin-left: 200px;">OLD AGES</h1>
+	<table class="table" style="width: 500px;margin-left: 200px">
+		
+		<tr>
+			<th>Name</th>
+			<th>City</th>
+			<th>Phone Number</th>
+			<th>Gender</th>
+			<th>Community Name</th>
+		</tr>
+		{% for row in data['old_ages'] %}
+		<tr>
+			<td>{{ row['old_age_fname'] }} {{ row['old_age_lname'] }}</td>
+			<td>{{ row['old_age_city'] }}</td>
+			<td>{{ row['old_age_phone'] }}</td>
+			<td>{{ row['old_age_gender'] }}</td>
+			<td>{{ row['Community_name'] }}</td>
+			
+		</tr>
+		{% endfor %}
+	</table> -->
+</center>
+
+{% include 'footer.html' %}

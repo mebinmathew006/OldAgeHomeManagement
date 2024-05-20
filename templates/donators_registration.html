@@ -1,0 +1,130 @@
+{% include 'public_header.html' %}
+<script>
+	function validateInput(event) {
+	  var inputValue = event.target.value;
+	  var regex = /^[a-zA-Z]+$/;
+	  if (!regex.test(inputValue)) {
+		event.target.value = inputValue.slice(0, -1);
+	  }
+	}
+  </script>
+<script>
+	function validatenumber(event) {
+  var inputValue = event.target.value;
+  var regex = /^\d{0,10}$/;
+  if (!regex.test(inputValue)) {
+  event.target.value = inputValue.slice(0, -1);
+  }
+  }
+  </script>
+
+<center>
+	
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center justify-content-center">
+    <div class="container" data-aos="fade-up">
+
+      <div class="row justify-content-center" data-aos="fade-up" data-aos-delay="150">
+        <div class="col-xl-6 col-lg-8">
+          <h1>Welcome to Old Age Home<span>.</span></h1>
+        </div>
+      </div>
+
+      <!-- <div class="row gy-4 mt-5 justify-content-center" data-aos="zoom-in" data-aos-delay="250">
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-store-line"></i>
+            <h3><a href="">Lorem Ipsum</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-bar-chart-box-line"></i>
+            <h3><a href="">Dolor Sitema</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-calendar-todo-line"></i>
+            <h3><a href="">Sedare Perspiciatis</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-paint-brush-line"></i>
+            <h3><a href="">Magni Dolores</a></h3>
+          </div>
+        </div>
+        <div class="col-xl-2 col-md-4">
+          <div class="icon-box">
+            <i class="ri-database-2-line"></i>
+            <h3><a href="">Nemos Enimade</a></h3>
+          </div>
+        </div>
+      </div> -->
+
+    </div>
+  </section><!-- End Hero -->
+	
+	<form method="post">
+		<h1 style="color: black;">Donators Registration</h1>
+		<table class="table"  style="width:800px;">
+			<tr>
+				<th> First Name</th>
+				<td><input type="text" name="donor_fname" class="form-control" required="" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>Second Name</th>
+				<td><input type="text" name="donor_lname" class="form-control" required="" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>City</th>
+				<td><input type="text" name="donor_city" class="form-control" required="" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>District</th>
+				<td><input type="text" name="donor_dist" class="form-control" required="" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>Pin</th>
+				<td><input type="text" name="donor_pin" class="form-control" required="" autocomplete="off" oninput="validatenumber(event)" ></td>
+			</tr>
+			<tr>
+				<th>Street</th>
+				<td><input type="text" name="donor_street" class="form-control" required="" style="text-transform:capitalize;" autocomplete="off"  oninput="validateInput(event)"></td>
+			</tr>
+			<tr>
+				<th>Phone</th>
+				<td><input type="text" name="donor_phone" class="form-control" required="" autocomplete="off" oninput="validatenumber(event) "></td>
+			</tr>
+			
+				<tr>
+			<th>Gender</th>
+			<td class="form-control">
+			<input type="radio" name="donor_gender" value="Male">Male
+			<input type="radio" name="donor_gender" value="Female">Female
+			<input type="radio" name="donor_gender" value="Others">Others
+			</td>
+			</tr>
+				<tr>
+				<th>Dob</th>
+				<td><input type="date" name="dob" class="form-control" required=""></td>
+			</tr>
+			<tr>
+				<th>Email</th>
+				<td><input type="email" name="email" class="form-control" required="" autocomplete="off"></td>
+			</tr>
+			<tr>
+				<th>Password</th>
+				<td><input type="password" name="password" class="form-control" required=""></td>
+			</tr>
+			
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="submit" value="Register" class="btn btn-danger"></td>
+			</tr>
+		</table>
+
+	</form>
+</center>
+
+{% include 'footer.html' %}
